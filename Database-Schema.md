@@ -21,7 +21,7 @@
 |id          |Integer      |not null, PK    |
 |name        |String(25)   |not null, unique|
 |description |String(1000) |not null        |
-|phoneNumber |String      |not null        |
+|phoneNumber |String       |not null        |
 |longitude   |Numeric      |not null        |
 |latitiude   |Numeric      |not null        |
 |street      |String(255)  |not null        |
@@ -29,11 +29,23 @@
 |zipcode     |Integer      |not null        |
 |barSeats    |Integer      |not null        |
 |dayAndTime  |JSONB        |not null        |
-|bannerImg    |String(1000) |not null       |
+|bannerImg   |String(1000) |not null        |
+|ownerId     |Integer      |not null        |
 |createdAt   |date         |not null        |
 |updatedAt   |date         |not null        |
 * unique index on `name`
 * Sequelize `belongsToMany` `Parks` through `Locations` association
+
+# Favorites
+|column name|data type  |details           |
+|-----------|-----------|------------------|
+|id         |Integer    |not null, PK      |
+|barId      |Integer    |not null          |
+|userId     |integer    |not null,FK(Users)|
+|createdAt  |date       |not null          |
+|updatedAt  |date       |not null          |
+* Sequelize `belongsTo` `Users` association
+* Sequelize `belongsToMany` `Parks` through `RoutesParks` association
 
 # Reviews/Reviews
 |column name|data type  |details               |
@@ -44,9 +56,9 @@
 |service    |Integer    |not null              |
 |ambience   |Integer    |not null              |
 |value      |Integer    |not null              |
-|review     |String(2500) |not null              |
-|value      |Integer    |not null              |
-|value      |Integer    |not null              |
+|review     |String(2500) |not null            |
+|barId      |Integer    |not null              |
+|userId     |Integer    |not null              |
 |createdAt  |date       |not null              |
 |updatedAt  |date       |not null              |
 * unique index on `name`
@@ -54,34 +66,26 @@
 * Sequelize `belongsToMany` `Routes` through `RoutesParks` association
 * Sequelize `belongsToMany` `States` through `Locations` association
 
-# Routes
-|column name|data type  |details           |
-|-----------|-----------|------------------|
-|id         |integer    |not null, PK      |
-|name       |string(150)|not null          |
-|userId     |integer    |not null,FK(Users)|
-|createdAt  |date       |not null          |
-|updatedAt  |date       |not null          |
-* Sequelize `belongsTo` `Users` association
-* Sequelize `belongsToMany` `Parks` through `RoutesParks` association
 
-# Visited
+# Reservations
 |column name|data type  |details           |
 |-----------|-----------|------------------|
 |id         |integer    |not null, PK      |
-|userId     |integer    |not null,FK(Users)|
-|parkId     |integer    |not null,FK(Parks)|
-|rate       |integer    |                  |
+|partySize  |integer    |not null          |
+|date       |Date       |not null          |
+|time       |Date       |not null          |
+|barId      |Integer    |not null, FK      |
+|userId     |Integer    |not null, FK      |
 |createdAt  |date       |not null          |
 |updatedAt  |date       |not null          |
 * Sequelize `hasMany` `Reviews` association
 
-# Reviews
+# Images
 |column name|data type  |details             |
 |-----------|-----------|--------------------|
-|id         |integer    |not null, PK        |
-|visitedId  |integer    |not null,FK(Visited)|
-|text       |text       |not null            |
+|id         |Integer    |not null, PK        |
+|photoUrl   |String     |not null, FK        |
+|barId      |Integer    |not null            |
 |createdAt  |date       |not null            |
 |updatedAt  |date       |not null            |
 * Sequelize `belongsTo` `Visited` association
