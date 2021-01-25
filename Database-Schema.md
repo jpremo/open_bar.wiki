@@ -1,15 +1,15 @@
 # Users
 |column name|data type  |details         |
 |-----------|-----------|----------------|
-|id         |integer    |not null, PK    |
-|userName   |string(50) |not null, unique|
-|firstName  |string(50) |not null, unique|
-|bravoName  |string(50) |not null, unique|
-|email      |string(255)|not null, unique|
-|profileImg |string(1000)      |not null        |
-|password   |           |not null        |
-|createdAt  |date       |not null        |
-|updatedAt  |date       |not null        |
+|id         |Integer    |not null, PK    |
+|userName   |String(50) |not null, unique|
+|firstName  |String(50) |not null, unique|
+|bravoName  |String(50) |not null, unique|
+|email      |String(255)|not null, unique|
+|profileImg |String(1000)      |not null        |
+|password   |Binary     |not null        |
+|createdAt  |Date       |not null        |
+|updatedAt  |Date       |not null        |
 * unique index on `username`
 * unique index on `email`
 * Sequelize `hasMany` `Routes` association
@@ -31,8 +31,8 @@
 |dayAndTime  |JSONB        |not null        |
 |bannerImg   |String(1000) |not null        |
 |ownerId     |Integer      |not null        |
-|createdAt   |date         |not null        |
-|updatedAt   |date         |not null        |
+|createdAt   |Date         |not null        |
+|updatedAt   |Date         |not null        |
 * unique index on `name`
 * Sequelize `belongsToMany` `Parks` through `Locations` association
 
@@ -41,9 +41,9 @@
 |-----------|-----------|------------------|
 |id         |Integer    |not null, PK      |
 |barId      |Integer    |not null          |
-|userId     |integer    |not null,FK(Users)|
-|createdAt  |date       |not null          |
-|updatedAt  |date       |not null          |
+|userId     |Integer    |not null,FK(Users)|
+|createdAt  |Date       |not null          |
+|updatedAt  |Date       |not null          |
 * Sequelize `belongsTo` `Users` association
 * Sequelize `belongsToMany` `Parks` through `RoutesParks` association
 
@@ -59,8 +59,8 @@
 |review     |String(2500) |not null            |
 |barId      |Integer    |not null              |
 |userId     |Integer    |not null              |
-|createdAt  |date       |not null              |
-|updatedAt  |date       |not null              |
+|createdAt  |Date       |not null              |
+|updatedAt  |Date       |not null              |
 * unique index on `name`
 * Sequelize `belongsToMany` `Users` through `Visited` association
 * Sequelize `belongsToMany` `Routes` through `RoutesParks` association
@@ -70,14 +70,14 @@
 # Reservations
 |column name|data type  |details           |
 |-----------|-----------|------------------|
-|id         |integer    |not null, PK      |
-|partySize  |integer    |not null          |
+|id         |Integer    |not null, PK      |
+|partySize  |Integer    |not null          |
 |date       |Date       |not null          |
 |time       |Date       |not null          |
 |barId      |Integer    |not null, FK      |
 |userId     |Integer    |not null, FK      |
-|createdAt  |date       |not null          |
-|updatedAt  |date       |not null          |
+|createdAt  |Date       |not null          |
+|updatedAt  |Date       |not null          |
 * Sequelize `hasMany` `Reviews` association
 
 # Images
@@ -86,6 +86,6 @@
 |id         |Integer    |not null, PK        |
 |photoUrl   |String     |not null, FK        |
 |barId      |Integer    |not null            |
-|createdAt  |date       |not null            |
-|updatedAt  |date       |not null            |
+|createdAt  |Date       |not null            |
+|updatedAt  |Date       |not null            |
 * Sequelize `belongsTo` `Visited` association
