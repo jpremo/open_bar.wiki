@@ -1,6 +1,4 @@
-# Feature List for Open Bar #
 
-## Feature List ##
 1. Users Profiles
     * This includes giving users the ability to sign up, login, logout, and use a demo user login.
 2. Users can create restaurants
